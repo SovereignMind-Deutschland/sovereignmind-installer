@@ -69,8 +69,8 @@ sonst eine Vorarbeit nötig; llama-server (llama.cpp) und die Modelle liefert de
 
 ## Voraussetzungen
 
-- Windows 10 (1809) / 11 / Server 2019+ (x64) oder Ubuntu / Debian (x64), aktuelle Version
-- Administratorrechte (Windows) bzw. `sudo` (Linux)
+- Windows 10 (1809) / 11 / Server 2019+ (x64), Ubuntu / Debian (x64), aktuelle Version, oder macOS 14+ auf Apple Silicon (arm64; neu, nicht signiert)
+- Administratorrechte (Windows) bzw. `sudo` (Linux, macOS)
 - Linux: volles Bundle ca. 13 GB Download und ca. 26 GB Platz nach der Installation, minimales Bundle ca. 0,9 GB Download (dazu ca. 11 GB Modelle)
 - Für gute Antwortzeiten eine GPU mit ausreichend VRAM; ohne GPU läuft alles auf der CPU, deutlich langsamer
 - Ein Lizenzschlüssel (Token) und die E-Mail-Adresse, auf die er ausgestellt wurde (vom Anbieter)
@@ -90,6 +90,18 @@ curl -fsSL https://sovereignmind-deutschland.github.io/sovereignmind-website/ins
 ```
 
 Optionen für den Installer: Windows `$env:SM_SETUP_ARGS = "/FRONTEND=off"` vor dem Befehl, Linux `SM_BUNDLE_ARGS="--no-frontend"` vor `sh`. `SM_VERSION` wählt eine bestimmte Version. Das Linux-Skript braucht in `/var/tmp` ca. 6 GB frei (`SM_DOWNLOAD_DIR` ändert den Ordner); `| sh -s -- --dry-run` prüft nur.
+
+**macOS (Apple Silicon).** Es gibt keinen Einzeiler; das Archiv ist nicht signiert oder notarisiert. Mit `curl` geladen trägt es kein Quarantäne-Merkmal, Gatekeeper fragt nicht. Die Version aus dem Release einsetzen:
+
+```bash
+curl -fLO https://github.com/sovereignmind-deutschland/sovereignmind-installer/releases/download/v<Version>/sovereignmind-<Version>-macos-arm64.tar.gz
+curl -fLO https://github.com/sovereignmind-deutschland/sovereignmind-installer/releases/download/v<Version>/SHA256SUMS.txt
+grep macos-arm64 SHA256SUMS.txt | shasum -a 256 -c
+tar xzf sovereignmind-<Version>-macos-arm64.tar.gz
+cd sovereignmind-<Version>-macos-arm64 && bash install.sh
+```
+
+Deinstallation: `sudo bash uninstall.sh` im entpackten Ordner (`--purge` löscht auch die Daten). Die macOS-Fassung ist noch nicht vollständig abgenommen.
 
 **Von Hand aus den Release-Dateien.** Windows: `SovereignMind-Setup-Minimal-<Version>.exe` samt `-N.bin`-Teilen herunterladen, die Summen mit `SHA256SUMS.txt` vergleichen (`Get-FileHash`) und die `.exe` als Administrator ausführen.
 
