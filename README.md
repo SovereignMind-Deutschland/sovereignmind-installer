@@ -3,9 +3,10 @@
 <p align="center"><img src="logo.svg" alt="SovereignMind" width="300"></p>
 
 **On-Premise KI-Assistent für den DACH-Mittelstand.** SovereignMind ist ein DSGVO-konformer
-Chat-Assistent über die eigenen Firmendokumente (RAG), der komplett lokal beim Kunden läuft.
-Dokumente und Prompts verlassen das Netzwerk nicht, es gibt keine Anbindung an OpenAI, Google
-oder andere Cloud-KI-APIs.
+Chat-Assistent über die eigenen Firmendokumente (RAG), der beim Kunden läuft. Standardmäßig bleibt
+alles auf dem eigenen Server: Es gibt keine Anbindung an OpenAI, Google oder andere Cloud-KI-APIs.
+Sie entscheiden, ob die KI auf diesem Rechner, auf einem eigenen KI-Server im Haus oder, bewusst
+und nachvollziehbar, bei einem Cloud-Anbieter läuft (ab Werk gesperrt, Freigabe nur durch einen Admin).
 
 Dieses Repo enthält nur das, was für die Installation gebraucht wird. Der Quellcode ist nicht Teil davon.
 
@@ -136,11 +137,15 @@ Zum Ausprobieren gibt es keinen eigenen Installer: Installiert wird dieselbe Sof
 Willkommensseite mit „Einrichten mit Lizenz“ und „Demo starten“. Die Demo läuft ohne Lizenzschlüssel höchstens 24 Stunden
 (es zählt die Betriebszeit der Dienste, spätestens 24 Stunden nach dem ersten Start), löscht danach alle Daten (die App steht dann wieder auf der Willkommensseite und
 lässt sich neu starten) und ist nur auf dem eigenen Rechner (`http://localhost:5043`) oder unter dem eingerichteten HTTPS-Namen (siehe „HTTPS“) erreichbar; unter jedem anderen Namen lehnt die Software sie ab.
-Zugangsdaten: Admin mit Passwort `sovereignmind`, Nutzer `test@sovereignmind.de` mit Passwort `sovereignmind`. Eingeschränkt sind u. a. Nutzerverwaltung (ein Sitzplatz),
+Zugangsdaten: Admin `admin@demo.local` mit Passwort `sovereignmind`, Nutzer `test@sovereignmind.de` mit Passwort `sovereignmind`. Eingeschränkt sind u. a. Nutzerverwaltung (ein Sitzplatz),
 Lizenz, Schnittstellen, Dokumentenzahl und -größe (50 / 200 MB); Sicherungen und Recovery-Kit gibt es in der Demo nicht. Mit einem gültigen Lizenzschlüssel schaltet ein Admin
 die laufende Demo zur Vollversion frei (Daten übernehmen oder neu beginnen).
 
 Installiert wird dieselbe Software wie oben beschrieben, auch mit dem Einzeiler. Der Endnutzer-Lizenzvertrag (Entwurf) wird in der App vor dem Start der Demo bestätigt.
+
+### KI auf einem eigenen Server (optional)
+
+Die KI (Chat und Embeddings) kann auf einem zweiten Rechner im eigenen Netz laufen. Auf dem KI-Server richtet `configure-ai-server` nur den `llama-server` ein (Bindung an die LAN-Adresse, Zugriffstoken, optional TLS, Firewall-Regel für das Teilnetz), auf dem Anwendungsserver zeigt `configure --llm-chat-url <Adresse> --llm-token-file <Datei>` darauf (Windows: `-Action AiServer` und `-Action SetLlm`, Zertifikat festlegen mit `--llm-tls-pin`). Das Token nie als Argument übergeben. Die frühere Variante `api` gibt es nicht mehr; ältere Werte werden als `minimal` behandelt. Ein Cloud-Anbieter für den Chat wird nicht im Installer, sondern danach im Admin-Bereich unter „Externe KI“ freigegeben; Embeddings bleiben immer lokal.
 
 ### HTTPS
 
